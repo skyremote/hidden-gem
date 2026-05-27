@@ -1,0 +1,54 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Hidden Gem logo</title>
+  <desc id="desc">A faceted gem inside a search lens.</desc>
+  <defs>
+    <linearGradient id="gemTop" x1="166" y1="127" x2="350" y2="338" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5CE1D8"/>
+      <stop offset="0.48" stop-color="#F4D35E"/>
+      <stop offset="1" stop-color="#FF6B7A"/>
+    </linearGradient>
+    <linearGradient id="gemSide" x1="185" y1="205" x2="327" y2="372" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0E7C71"/>
+      <stop offset="1" stop-color="#17231F"/>
+    </linearGradient>
+    <linearGradient id="lens" x1="102" y1="90" x2="412" y2="423" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7F5EF"/>
+      <stop offset="1" stop-color="#CFEDE9"/>
+    </linearGradient>
+    <filter id="softShadow" x="58" y="63" width="396" height="397" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+      <feOffset dy="18"/>
+      <feGaussianBlur stdDeviation="22"/>
+      <feComposite in2="hardAlpha" operator="out"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.09 0 0 0 0 0.14 0 0 0 0 0.12 0 0 0 0.2 0"/>
+      <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_1_2"/>
+      <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_1_2" result="shape"/>
+    </filter>
+  </defs>
+
+  <rect width="512" height="512" rx="112" fill="#F7F5EF"/>
+  <path d="M80 384C115 337 116 225 153 171C190 118 259 88 323 108C387 128 425 185 427 250C429 315 395 374 339 403C282 433 214 422 169 421C124 420 45 431 80 384Z" fill="#E9E4D7"/>
+  <path d="M91 160H421" stroke="#17231F" stroke-opacity="0.07" stroke-width="8" stroke-linecap="round" stroke-dasharray="2 30"/>
+  <path d="M91 352H421" stroke="#17231F" stroke-opacity="0.07" stroke-width="8" stroke-linecap="round" stroke-dasharray="2 30"/>
+  <path d="M160 91V421" stroke="#17231F" stroke-opacity="0.07" stroke-width="8" stroke-linecap="round" stroke-dasharray="2 30"/>
+  <path d="M352 91V421" stroke="#17231F" stroke-opacity="0.07" stroke-width="8" stroke-linecap="round" stroke-dasharray="2 30"/>
+
+  <g filter="url(#softShadow)">
+    <circle cx="241" cy="235" r="124" fill="url(#lens)" stroke="#17231F" stroke-width="22"/>
+    <path d="M331 325L405 399" stroke="#17231F" stroke-width="34" stroke-linecap="round"/>
+    <path d="M331 325L405 399" stroke="#5CE1D8" stroke-width="12" stroke-linecap="round"/>
+  </g>
+
+  <path d="M160 215L204 156H291L336 215L248 335L160 215Z" fill="url(#gemTop)" stroke="#17231F" stroke-width="14" stroke-linejoin="round"/>
+  <path d="M160 215H336L248 335L160 215Z" fill="url(#gemSide)" fill-opacity="0.42"/>
+  <path d="M204 156L224 215L248 335L291 156" stroke="#17231F" stroke-opacity="0.33" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M160 215H336" stroke="#17231F" stroke-opacity="0.38" stroke-width="8" stroke-linecap="round"/>
+  <path d="M181 214L204 156H291L313 214" stroke="#FFF7D7" stroke-opacity="0.82" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <circle cx="345" cy="150" r="21" fill="#FF6B7A" stroke="#17231F" stroke-width="10"/>
+  <path d="M338 150H352" stroke="#FFF7D7" stroke-width="6" stroke-linecap="round"/>
+  <path d="M345 143V157" stroke="#FFF7D7" stroke-width="6" stroke-linecap="round"/>
+  <path d="M132 294C146 307 165 315 187 315" stroke="#F4D35E" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="133" cy="293" r="9" fill="#17231F"/>
+</svg>

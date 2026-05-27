@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Hidden Gem
+
+AI trend finder for the May competition: a shadcn-style dashboard that ranks Reddit, YouTube, GitHub, Firecrawl, and manual signals to find creator-ready hidden gems before they go mainstream.
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
-npm run dev
-# or
-yarn dev
-# or
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Production: [https://hidden-gem-rose.vercel.app](https://hidden-gem-rose.vercel.app)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The app works without API keys using demo data. Add keys to enable live collection and generation:
 
-## Learn More
+```bash
+cp .env.example .env.local
+```
 
-To learn more about Next.js, take a look at the following resources:
+Environment variables:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `OPENAI_API_KEY`
+- `OPENAI_MODEL` defaults to `gpt-5.4-mini`
+- `OPENAI_IMAGE_MODEL` defaults to `gpt-image-2`
+- `FIRECRAWL_API_KEY`
+- `YOUTUBE_API_KEY` optional, for live YouTube search instead of seeded YouTube signals
+- `GITHUB_TOKEN` optional, for higher GitHub API limits
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## What Is Built
 
-## Deploy on Vercel
+- Dashboard: `components/trend-dashboard.tsx`
+- Hidden-gem scoring: `lib/gem-score.ts`
+- Source adapters: `lib/source-adapters.ts`
+- Trend report API: `app/api/trends/route.ts`
+- Trendbot Chat API: `app/api/chat/route.ts`
+- OpenAI image API: `app/api/image/route.ts`
+- Health check: `app/api/health/route.ts`
+- Competition notes: `docs/competition-brief.md`
+- Loom script: `docs/loom-script.md`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Verification
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+pnpm test
+pnpm typecheck
+pnpm lint
+pnpm build
+```
+
+## Deploy
+
+### Vercel
+
+Use `web` as the project root if deploying from the parent folder. Set the project framework to Next.js and add the env vars above in the Vercel dashboard.
+
+### Railway
+
+The repo includes `Dockerfile` and `railway.json`. Add the same env vars in Railway and deploy the `web` directory.
+
+### Cloudflare
+
+Use Cloudflare DNS in front of Vercel or Railway. Point the domain to the selected hosting provider, then keep app env vars in the hosting dashboard.
